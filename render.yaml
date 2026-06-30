@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: pathwise-gcse-pilot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: OPENAI_MODEL
+        value: gpt-5.4-mini
+      - key: TUTOR_REQUESTS_PER_HOUR
+        value: 100
+      - key: OPENAI_API_KEY
+        sync: false
